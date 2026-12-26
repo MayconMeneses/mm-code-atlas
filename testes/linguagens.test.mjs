@@ -1,12 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { ligacoes } from '../skills/mm-code-atlas/scripts/linguagens/index.mjs';
-
-function pares(arquivos, extras = {}) {
-  const lista = Object.entries(arquivos).map(([f, texto], i) => ({ f, texto, i }));
-  const outros = Object.entries(extras).map(([f, texto]) => ({ f, texto }));
-  return ligacoes(lista, outros).map(([a, b]) => `${lista[a].f} > ${lista[b].f}`).sort();
-}
+import { pares } from './apoio.mjs';
 
 test('PHP: use, grupo, apelido, mesmo namespace; comentário e texto não contam', () => {
   assert.deepEqual(pares({

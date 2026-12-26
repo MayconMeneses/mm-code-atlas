@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ligacoes } from '../skills/mm-code-atlas/scripts/linguagens/index.mjs';
 
 export const ATLAS = fileURLToPath(new URL('../skills/mm-code-atlas/scripts/atlas.mjs', import.meta.url));
 
@@ -33,4 +34,11 @@ export function rodar(pasta, ...args) {
   } catch (e) {
     return { ok: false, texto: e.stderr };
   }
+}
+
+/** Ligações achadas num projeto descrito só em memória. */
+export function pares(arquivos, extras = {}) {
+  const lista = Object.entries(arquivos).map(([f, texto], i) => ({ f, texto, i }));
+  const outros = Object.entries(extras).map(([f, texto]) => ({ f, texto }));
+  return ligacoes(lista, outros).map(([a, b]) => `${lista[a].f} > ${lista[b].f}`).sort();
 }

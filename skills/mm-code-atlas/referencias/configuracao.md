@@ -60,6 +60,12 @@ Os textos fixos da tela já vêm em português e inglês. Os seus (`titulo`, `no
 - **Java e Kotlin:** `import` e tipo do mesmo pacote.
 - **C#:** `using`, `global using` e namespaces acima.
 - **Go:** pacotes internos do `go.mod` e nomes do mesmo pacote.
-- **Rust, Ruby, Swift, Dart, C, C++, SQL e outras:** aparecem como arquivos, sem ligações.
+- **C, C++ e Objective-C:** `#include` e `#import` de arquivos do projeto. As pastas de inclusão ficam no sistema de compilação; vale o arquivo de caminho igual mais próximo.
+- **Rust:** `mod`, `use` e caminhos `crate::`, `super::` e `self::`, também entre pacotes do repositório (`Cargo.toml`).
+- **Ruby:** `require`, `require_relative`, `autoload` e, na pasta `app/` do Rails, o nome da classe.
+- **Swift:** tipo do mesmo módulo ou de módulo importado. Nome declarado em mais de um arquivo visível não gera ligação.
+- **Dart:** `import`, `export` e `part`, também por `package:` de pacotes do repositório (`pubspec.yaml`).
+- **GDScript (Godot):** caminhos `res://` em scripts e cenas, `class_name` e autoload do `project.godot`.
+- **Scala, Elixir, Lua, R, SQL, Shell, Terraform e outras:** aparecem como arquivos, sem ligações.
 
 A leitura é do texto do código. Ligações montadas só durante a execução, como injeção por nome ou `import` com variável, não aparecem.

@@ -5,9 +5,9 @@ import { lerTextos, listar } from './git.mjs';
 import { EXTENSOES, extensao, ligacoes, semLigacoes } from './linguagens/index.mjs';
 import { dividir } from './modulos.mjs';
 
-const IGNORADAS = /(^|\/)(\.[^/]+\/skills|node_modules|vendor|third_party|dist|build|out|target|coverage|\.next|\.nuxt|__pycache__|\.venv|venv)\//;
-const GERADOS = /(\.min\.(js|css)|\.bundle\.js|\.d\.ts|\.generated\.\w+|\.g\.(cs|dart)|_pb2?\.(py|go)|\.pb\.go|\.designer\.cs)$/i;
-const EXTRAS = /(^|\/)((ts|js)config[^/]*\.json|go\.mod)$/;
+const IGNORADAS = /(^|\/)(\.[^/]+\/skills|node_modules|vendor|third_party|dist|build|out|target|coverage|\.next|\.nuxt|__pycache__|\.venv|venv|Pods|Carthage|\.dart_tool)\//;
+const GERADOS = /(\.min\.(js|css)|\.bundle\.js|\.d\.ts|\.generated\.\w+|\.g\.(cs|dart)|\.freezed\.dart|_pb2?\.(py|go)|\.pb\.go|\.designer\.cs)$/i;
+const EXTRAS = /(^|\/)((ts|js)config[^/]*\.json|go\.mod|Cargo\.toml|pubspec\.yaml|project\.godot)$/;
 
 const recurso = (nome) => readFileSync(new URL(`../assets/${nome}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const comeca = (f, lista) => lista.some((p) => f === p || f.startsWith(p.replace(/\/?$/, '/')));

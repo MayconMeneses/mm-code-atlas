@@ -67,7 +67,8 @@ Os campos da configuração estão em [configuracao.md](skills/mm-code-atlas/ref
 |---|---|---|
 | PHP, JavaScript, TypeScript, Vue, Svelte, Astro | sim | sim |
 | Python, Java, Kotlin, C#, Go | sim | sim |
-| Rust, Ruby, Swift, Dart, C, C++, SQL e outras | sim | ainda não |
+| C, C++, Objective-C, Rust, Ruby (e Rails), Swift, Dart (e Flutter), GDScript (Godot) | sim | sim |
+| Scala, Elixir, Lua, R, SQL, Shell, Terraform e outras | sim | ainda não |
 
 Ligações criadas só durante a execução, como injeção por nome, não aparecem.
 
@@ -85,7 +86,7 @@ Inspiração visual: [Archify](https://github.com/tt-a1i/archify). O código daq
 
 ## English
 
-**A living map of your code.** MM Code Atlas draws your architecture as an interactive circle or 3D sphere, straight from the real source files, and redraws it on every commit. Links for PHP, JavaScript, TypeScript, Python, Java, Kotlin, C# and Go; other languages appear as files. One offline HTML file, no dependencies.
+**A living map of your code.** MM Code Atlas draws your architecture as an interactive circle or 3D sphere, straight from the real source files, and redraws it on every commit. Links for PHP, JavaScript, TypeScript, Python, Java, Kotlin, C#, Go, C, C++, Objective-C, Rust, Ruby, Swift, Dart and GDScript; other languages appear as files. One offline HTML file, no dependencies.
 
 ```bash
 npx skills add MayconMeneses/mm-code-atlas

@@ -1,14 +1,20 @@
+import * as c from './c.mjs';
 import * as csharp from './csharp.mjs';
+import * as dart from './dart.mjs';
 import * as go from './go.mjs';
+import * as godot from './godot.mjs';
 import * as java from './java.mjs';
 import * as javascript from './javascript.mjs';
 import * as php from './php.mjs';
 import * as python from './python.mjs';
+import * as ruby from './ruby.mjs';
+import * as rust from './rust.mjs';
+import * as swift from './swift.mjs';
 
-const COM_LIGACOES = [php, javascript, python, java, csharp, go];
+const COM_LIGACOES = [php, javascript, python, java, csharp, go, c, rust, ruby, swift, dart, godot];
 
 /** Aparecem como arquivos, sem as ligações entre eles. */
-const SO_ARQUIVOS = ['rs', 'rb', 'swift', 'dart', 'c', 'h', 'cc', 'cpp', 'hpp', 'm', 'scala', 'ex', 'exs', 'lua', 'r', 'sql', 'sh', 'ps1', 'tf', 'proto', 'graphql', 'conf'];
+const SO_ARQUIVOS = ['scala', 'ex', 'exs', 'lua', 'r', 'sql', 'sh', 'ps1', 'tf', 'proto', 'graphql', 'conf'];
 
 export const extensao = (f) => /\.([a-z0-9]+)$/i.exec(f)?.[1].toLowerCase() ?? '';
 export const EXTENSOES = new Set([...COM_LIGACOES.flatMap((l) => l.extensoes), ...SO_ARQUIVOS]);

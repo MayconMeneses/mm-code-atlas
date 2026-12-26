@@ -3,7 +3,7 @@ name: mm-code-atlas
 description: "Gera um atlas interativo da arquitetura do projeto (círculo e esfera 3D, em um único HTML) a partir do código real, com o caminho animado de uma requisição e atualização a cada commit. Use para: mapa ou desenho da arquitetura, atlas de dependências, ver módulos e ligações, explicar o sistema a alguém novo. Interactive architecture atlas, dependency map or codebase visualization from real source code. Liga PHP, JavaScript, TypeScript, Python, Java, Kotlin, C# e Go."
 license: Apache-2.0
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: MM System Creator
   homepage: https://github.com/MayconMeneses/mm-code-atlas
 ---
