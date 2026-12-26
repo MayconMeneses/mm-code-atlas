@@ -120,3 +120,26 @@ test('a conferência instalada prende as ações a um commit exato e só pede le
   assert.match(texto, /^permissions: \{\}$/m);
   assert.deepEqual(texto.match(/^ +\w+: (read|write)$/gm), ['      contents: read']);
 });
+
+test('juntar dois ramos que mudaram o atlas não dá conflito e o deixa em dia', (t) => {
+  const pasta = projeto(t, BASE);
+  git(pasta, 'config', 'user.name', 'Teste');
+  git(pasta, 'config', 'user.email', 'teste@example.invalid');
+  assert.ok(rodar(pasta, 'instalar').ok);
+  git(pasta, 'add', '-A');
+  git(pasta, 'commit', '-q', '-m', 'base');
+  git(pasta, 'checkout', '-q', '-b', 'outro');
+  escrever(pasta, { 'src/c.js': "import './a.js';" });
+  git(pasta, 'commit', '-q', '-m', 'c');
+  git(pasta, 'checkout', '-q', 'main');
+  escrever(pasta, { 'src/d.js': "import './b.js';" });
+  git(pasta, 'commit', '-q', '-m', 'd');
+  git(pasta, 'merge', '-q', '--no-edit', 'outro');
+  const r = rodar(pasta, 'conferir');
+  assert.ok(r.ok, r.texto);
+  assert.match(r.texto, /4 arquivos/);
+  assert.equal(git(pasta, 'status', '--porcelain'), '');
+  assert.equal(git(pasta, 'log', '-1', '--format=%P').trim().split(' ').length, 2);
+  assert.match(git(pasta, 'log', '-1', '--format=%s'), /^Merge branch 'outro'/);
+  assert.equal(git(pasta, 'rev-list', '--count', 'HEAD').trim(), '4');
+});
