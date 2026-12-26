@@ -3,7 +3,7 @@ message: "Se este projeto foi útil, cite-o assim."
 title: MM Code Atlas
 abstract: "Atlas interativo da arquitetura de um projeto, em círculo e esfera 3D, gerado a partir do próprio código."
 type: software
-version: 1.1.1
+version: 1.1.2
 date-released: 2026-12-26
 license: Apache-2.0
 authors:

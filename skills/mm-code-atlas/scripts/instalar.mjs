@@ -13,12 +13,13 @@ ${COMANDO} gerar --adicionar
 const CONFERENCIA = `# MM Code Atlas: avisa quando o atlas não corresponde ao código enviado. Só lê; não grava nada.
 name: Atlas
 on: [push, pull_request]
-permissions:
-  contents: read
+permissions: {}
 jobs:
   atlas:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

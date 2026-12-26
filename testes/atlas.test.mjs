@@ -111,9 +111,12 @@ test('nenhum arquivo do projeto passa de 300 linhas', () => {
   assert.deepEqual(grandes, []);
 });
 
-test('a conferência instalada prende as ações do GitHub a um commit exato', (t) => {
+test('a conferência instalada prende as ações a um commit exato e só pede leitura', (t) => {
   const pasta = projeto(t, { 'src/a.js': '' });
   assert.ok(rodar(pasta, 'instalar').ok);
-  const usos = readFileSync(join(pasta, '.github/workflows/atlas.yml'), 'utf8').match(/uses: .*/g);
+  const texto = readFileSync(join(pasta, '.github/workflows/atlas.yml'), 'utf8');
+  const usos = texto.match(/uses: .*/g);
   assert.ok(usos.length && usos.every((u) => /@[0-9a-f]{40} # v/.test(u)), usos.join());
+  assert.match(texto, /^permissions: \{\}$/m);
+  assert.deepEqual(texto.match(/^ +\w+: (read|write)$/gm), ['      contents: read']);
 });
