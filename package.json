@@ -1,0 +1,12 @@
+{
+  "name": "mm-code-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Atlas interativo da arquitetura do seu código, em círculo e esfera 3D.",
+  "author": "MM System Creator (https://mmsystem.tech)",
+  "license": "Apache-2.0",
+  "repository": "github:MayconMeneses/mm-code-atlas",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" }
+}
