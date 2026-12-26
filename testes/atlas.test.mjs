@@ -110,3 +110,10 @@ test('nenhum arquivo do projeto passa de 300 linhas', () => {
     .filter((f) => /\.(mjs|js|css|html|md)$/.test(f) && !f.startsWith('exemplos/')).filter((f) => ler(raiz, f).split('\n').length > 300);
   assert.deepEqual(grandes, []);
 });
+
+test('a conferência instalada prende as ações do GitHub a um commit exato', (t) => {
+  const pasta = projeto(t, { 'src/a.js': '' });
+  assert.ok(rodar(pasta, 'instalar').ok);
+  const usos = readFileSync(join(pasta, '.github/workflows/atlas.yml'), 'utf8').match(/uses: .*/g);
+  assert.ok(usos.length && usos.every((u) => /@[0-9a-f]{40} # v/.test(u)), usos.join());
+});
